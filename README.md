@@ -49,6 +49,8 @@ git clone https://github.com/rifqioe/figma-to-html-prototype .claude/skills/figm
 
 Restart Claude Code. Ask for a prototype from a Figma link, or call it with `/figma-to-html-prototype`.
 
+[product-story-deck](https://github.com/rifqioe/product-story-deck) calls this skill to put prototypes in slide decks. Its install script installs this skill too.
+
 ### Claude apps (claude.ai, desktop, mobile)
 
 1. Download this repo as a ZIP (Code > Download ZIP), or zip the `figma-to-html-prototype` folder yourself so `SKILL.md` sits at the top level of the folder.
