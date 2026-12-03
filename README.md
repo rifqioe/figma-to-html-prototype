@@ -33,7 +33,24 @@ playwright install chromium
 
 ## Install
 
-### Claude Code
+### From the marketplace (recommended)
+
+This skill is in the [claude-skills](https://github.com/rifqioe/claude-skills) marketplace.
+
+Claude Code, inside a session:
+
+```
+/plugin marketplace add rifqioe/claude-skills
+/plugin install figma-to-html-prototype@claude-skills
+```
+
+Or in one step: `/plugin install figma-to-html-prototype --marketplace rifqioe/claude-skills`.
+
+Claude apps (claude.ai, desktop): Customize > Plugins > Add > Add marketplace, enter `rifqioe/claude-skills`, then install `figma-to-html-prototype`.
+
+### Manual
+
+#### Claude Code
 
 Personal (all projects):
 
@@ -49,9 +66,9 @@ git clone https://github.com/rifqioe/figma-to-html-prototype .claude/skills/figm
 
 Restart Claude Code. Ask for a prototype from a Figma link, or call it with `/figma-to-html-prototype`.
 
-[product-story-deck](https://github.com/rifqioe/product-story-deck) calls this skill to put prototypes in slide decks. Its install script installs this skill too.
+[product-story-deck](https://github.com/rifqioe/product-story-deck) calls this skill to put prototypes in slide decks, and installs it as a dependency.
 
-### Claude apps (claude.ai, desktop, mobile)
+#### Claude apps (claude.ai, desktop, mobile)
 
 1. Download this repo as a ZIP (Code > Download ZIP), or zip the `figma-to-html-prototype` folder yourself so `SKILL.md` sits at the top level of the folder.
 2. In Claude, open Settings > Capabilities and make sure Skills are enabled.
@@ -59,7 +76,7 @@ Restart Claude Code. Ask for a prototype from a Figma link, or call it with `/fi
 
 Team and Enterprise owners can share it with the organization from the same place.
 
-### Claude API / Agent SDK
+#### Claude API / Agent SDK
 
 Upload the folder as a custom skill with the Skills API, or place it under `.claude/skills/` in the working directory of an Agent SDK app. See the [Agent Skills docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview).
 

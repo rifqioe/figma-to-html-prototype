@@ -1,0 +1,15 @@
+{
+  "name": "figma-to-html-prototype",
+  "version": "1.0.0",
+  "description": "Turn Figma frames (figma.com links or exported PNGs) into an interactive, animated single-file HTML prototype (phone or laptop frame, demo autoplay, tap-through, free mode). Use whenever the user asks for a proto, prototype, demo flow, clickable mockup, or artifact from Figma screens, even without saying prototype.",
+  "author": {
+    "name": "rifqioe",
+    "url": "https://github.com/rifqioe"
+  },
+  "homepage": "https://github.com/rifqioe/figma-to-html-prototype",
+  "repository": "https://github.com/rifqioe/figma-to-html-prototype",
+  "license": "MIT",
+  "keywords": [
+    "skill"
+  ]
+}
