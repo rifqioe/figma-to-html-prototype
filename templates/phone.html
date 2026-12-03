@@ -1,0 +1,80 @@
+<title>[Nama Flow]</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+  :root { color-scheme: light; --page: #ebe9ef; --ink: #181c21; --ink-2: #6b7282; --red: #ed0226; --ease: cubic-bezier(.22, 1, .36, 1); --font: "Poppins", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font); display: flex; flex-direction: column; align-items: center; gap: 12px; padding-block: 16px 28px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .ctl { font: 600 12px/16px var(--font); padding: 8px 14px; border-radius: 9999px; cursor: pointer; border: 1px solid var(--red); background: var(--red); color: #fff; }
+  .ctl.ghost { background: #fff; color: var(--ink); border-color: #d4d1db; }
+  .caption { font-size: 13px; line-height: 18px; color: var(--ink-2); text-align: center; max-width: 390px; min-height: 36px; }
+  .note { font-size: 11px; color: #9aa1ad; text-align: center; max-width: 390px; }
+  .stage { position: relative; width: calc(375px * var(--s, 1)); height: calc(812px * var(--s, 1)); flex: none; }
+  .phone { position: absolute; left: 0; top: 0; width: 375px; height: 812px; transform: scale(var(--s, 1)); transform-origin: 0 0; border-radius: 40px; overflow: hidden; background: #fff; isolation: isolate; box-shadow: 0 0 0 9px #141518, 0 24px 60px rgba(25, 20, 40, .28); }
+  .scr { position: absolute; inset: 0; background: #fff; transition: opacity .3s, transform .4s var(--ease); }
+  .scr.off { opacity: 0; pointer-events: none; transform: translateY(16px); }
+  .scr > img.bg { position: absolute; left: 0; top: 0; width: 375px; max-width: none; }
+  .hot { position: absolute; cursor: pointer; border-radius: 12px; }
+  .tap { position: absolute; z-index: 90; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: rgba(237, 2, 38, .28); pointer-events: none; animation: tap .6s ease-out forwards; }
+  @keyframes tap { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  .toast { position: absolute; left: 50%; bottom: 110px; transform: translate(-50%, 10px); opacity: 0; background: rgba(24, 28, 33, .92); color: #fff; font-size: 12px; line-height: 17px; padding: 9px 14px; border-radius: 12px; max-width: 300px; text-align: center; pointer-events: none; transition: opacity .25s, transform .3s var(--ease); z-index: 95; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .rise { animation: rise .45s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .wipe { animation: wipe .9s ease-out both; }
+  @keyframes wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+</style>
+
+<div class="bar">
+  <button class="ctl" id="play">▶ Putar demo</button>
+  <button class="ctl ghost" id="reset">↺ Ulang</button>
+</div>
+<div class="stage">
+  <div class="phone" id="phone">
+    <section class="scr" id="sHome">
+      <img class="bg" src="{{home.webp}}" alt="Beranda">
+      <!-- <div class="hot" style="left:..px;top:..px;width:..px;height:..px" role="button" aria-label="..."></div> -->
+    </section>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<p class="caption" id="cap"></p>
+<p class="note">Prototipe. Tampilan dari Figma [nama file]. [Bagian yang contoh atau tidak ada di Figma.]</p>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), phone = $('#phone');
+  function fit() {
+    const w = Math.min(innerWidth - 32, 375), h = innerHeight - 200;
+    document.documentElement.style.setProperty('--s', Math.max(.55, Math.min(1, w / 375, h / 812)).toFixed(3));
+  }
+  fit(); addEventListener('resize', fit);
+
+  const scr = { home: $('#sHome') };
+  const mark = (s) => { document.body.dataset.step = s; };   // read by scripts/check.py
+  const show = (n) => { for (const k in scr) scr[k].classList.toggle('off', k !== n); };
+  const cap = (h) => { $('#cap').innerHTML = h; };
+  function ripple(x, y) { const t = document.createElement('i'); t.className = 'tap'; t.style.left = x + 'px'; t.style.top = y + 'px'; phone.appendChild(t); setTimeout(() => t.remove(), 650); }
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2000); }
+  function center(el) { const p = phone.getBoundingClientRect(), b = el.getBoundingClientRect(), s = p.width / 375; return [(b.left + b.width / 2 - p.left) / s, (b.top + b.height / 2 - p.top) / s]; }
+
+  let run = 0, playing = false;
+  const sleep = (ms) => new Promise((res, rej) => { const r = run; setTimeout(() => r === run ? res() : rej('x'), ms); });
+  const pace = (ms) => playing ? sleep(ms) : new Promise((r) => setTimeout(r, ms)); // code shared with free mode
+  function stopDemo() { if (playing) { run++; playing = false; $('#play').textContent = '▶ Putar demo'; } }
+  function resetAll() { stopDemo(); run++; show('home'); cap('Putar demo, atau coba sendiri.'); mark('idle'); }
+
+  async function demo() {
+    resetAll(); const my = ++run; playing = true; $('#play').textContent = '■ Stop';
+    try {
+      // cap('…'); mark('home'); ripple(x, y); await sleep(…); show('…'); …
+      mark('done');
+    } catch (e) { if (e !== 'x') throw e; }
+    if (my === run) { playing = false; $('#play').textContent = '▶ Putar demo'; }
+  }
+  $('#play').onclick = () => playing ? stopDemo() : demo();
+  $('#reset').onclick = resetAll;
+  resetAll();
+})();
+</script>
