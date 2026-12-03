@@ -1,4 +1,4 @@
-<title>[Nama Flow]</title>
+<title>[Flow name]</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
@@ -27,20 +27,20 @@
 </style>
 
 <div class="bar">
-  <button class="ctl" id="play">▶ Putar demo</button>
-  <button class="ctl ghost" id="reset">↺ Ulang</button>
+  <button class="ctl" id="play">▶ Play demo</button>
+  <button class="ctl ghost" id="reset">↺ Reset</button>
 </div>
 <div class="stage">
   <div class="phone" id="phone">
     <section class="scr" id="sHome">
-      <img class="bg" src="{{home.webp}}" alt="Beranda">
+      <img class="bg" src="{{home.webp}}" alt="Home">
       <!-- <div class="hot" style="left:..px;top:..px;width:..px;height:..px" role="button" aria-label="..."></div> -->
     </section>
     <div class="toast" id="toast"></div>
   </div>
 </div>
 <p class="caption" id="cap"></p>
-<p class="note">Prototipe. Tampilan dari Figma [nama file]. [Bagian yang contoh atau tidak ada di Figma.]</p>
+<p class="note">Prototype. Screens from Figma [file name]. [Which parts are example content or not in Figma.]</p>
 
 <script>
 (() => {
@@ -62,8 +62,8 @@
   let run = 0, playing = false;
   const sleep = (ms) => new Promise((res, rej) => { const r = run; setTimeout(() => r === run ? res() : rej('x'), ms); });
   const pace = (ms) => playing ? sleep(ms) : new Promise((r) => setTimeout(r, ms)); // code shared with free mode
-  function stopDemo() { if (playing) { run++; playing = false; $('#play').textContent = '▶ Putar demo'; } }
-  function resetAll() { stopDemo(); run++; show('home'); cap('Putar demo, atau coba sendiri.'); mark('idle'); }
+  function stopDemo() { if (playing) { run++; playing = false; $('#play').textContent = '▶ Play demo'; } }
+  function resetAll() { stopDemo(); run++; show('home'); cap('Play the demo, or try it yourself.'); mark('idle'); }
 
   async function demo() {
     resetAll(); const my = ++run; playing = true; $('#play').textContent = '■ Stop';
@@ -71,7 +71,7 @@
       // cap('…'); mark('home'); ripple(x, y); await sleep(…); show('…'); …
       mark('done');
     } catch (e) { if (e !== 'x') throw e; }
-    if (my === run) { playing = false; $('#play').textContent = '▶ Putar demo'; }
+    if (my === run) { playing = false; $('#play').textContent = '▶ Play demo'; }
   }
   $('#play').onclick = () => playing ? stopDemo() : demo();
   $('#reset').onclick = resetAll;

@@ -5,7 +5,7 @@ description: Turn Figma frames (figma.com links or exported PNGs) into an intera
 
 # Figma to HTML prototype
 
-Build a clickable, self-playing prototype of a product flow from Figma frames, delivered as one self-contained HTML file (published as an artifact where the host supports it). Typical asks: "artifact baru untuk search app, flownya X, UI dari link Figma ini", "tambah skenario 2", "versi website pakai MacBook".
+Build a clickable, self-playing prototype of a product flow from Figma frames, delivered as one self-contained HTML file (published as an artifact where the host supports it). Typical asks: "a new artifact for the search app, flow X, UI from this Figma link", "add scenario 2", "a website version in a MacBook".
 
 Bundled files (paths relative to this skill's folder):
 
@@ -35,10 +35,10 @@ Screenshots are the last resort. Ask once, in one message (a multiple-choice que
 - **Flow**: order, what is tapped, what is typed, end state.
 - **Missing steps**: for each step with no frame, offer: send the frame, end at the last real frame, or build it labelled as a proposal.
 - **Shell**: phone (iPhone), laptop (MacBook), or bare.
-- **Where it goes**: a new prototype or a new scenario in an existing one. Take it from the wording when clear ("artifact baru" means new; "tambah skenario" means the same one). Ask only otherwise.
+- **Where it goes**: a new prototype or a new scenario in an existing one. Take it from the wording when clear ("a new artifact" means new; "add a scenario" means the same one). Ask only otherwise.
 - **Video for a deck**: only when a slide deck is in play.
 
-If they say "ambil sendiri" or do not answer, take the first rung that works:
+If they say "get them yourself" or do not answer, take the first rung that works:
 
 1. **Attached files.** Use them as given.
 2. **Figma MCP** (if connected). Create a session, read the frame tree, then try download_assets or get_screenshot per frame at scale 2 or more. Not proven reliable: on a View seat it can hit its rate limit before any frame returns. Make one small test call; if it is rate limited, move on and do not retry in a loop.
@@ -82,7 +82,7 @@ python3 scripts/inline.py prototype.tpl.html assets/ prototype.html
 
 Layout the template gives you:
 
-- **Controls** above the device (`▶ Putar demo` or one button per scenario, `↺ Ulang`); a narrating caption and a note under it saying what is example content.
+- **Controls** above the device (`▶ Play demo` or one button per scenario, `↺ Reset`); a narrating caption and a note under it saying what is example content. Translate the button labels, caption and note into the person's language when building.
 - **Device**: `.stage` sized `375*s × 812*s`, `.phone` fixed 375×812 scaled by `--s` (never under 0.55). A laptop uses the same idea with a MacBook lid and browser bar around a fixed viewport.
 - **Hot areas** with `role="button"` and `aria-label`, working in free mode too. Taps with nowhere to go show a toast instead of nothing.
 - **Demo runner** cancelable by a run token. Every user interaction calls `stopDemo()` first. Code shared by demo and free mode waits with `pace(ms)` and catches `'x'`.

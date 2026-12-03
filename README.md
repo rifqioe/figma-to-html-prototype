@@ -77,9 +77,9 @@ Agents without a browser or Figma connection simply skip those rungs; exporting 
 
 ## Usage examples
 
-- "Buat prototipe search dari frame Figma ini, flownya ketik dengan typo lalu hasil."
+- "Make a search prototype from this Figma frame: type a query with a typo, then show the results."
 - "Make a clickable phone prototype of the checkout flow from these exports, with autoplay."
-- "Tambah skenario 2: dari hasil pencarian, tap Tanya ke chat."
+- "Add scenario 2: from the search results, tap Ask to open the chat."
 
 Best results: export every screen state you want shown as PNG at 2x and attach them.
 
